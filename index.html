@@ -1,418 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DuniaPay v2</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7f5;
-      color: #16372f;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0d3b2f, #145743);
-      color: white;
-      padding: 28px 20px 24px;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #e8c577, #f4df9a);
-      color: #103e30;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 28px;
-      line-height: 1.1;
-    }
-
-    .brand-text p {
-      margin: 4px 0 0;
-      color: #d7e7df;
-      font-size: 13px;
-    }
-
-    .hero h2 {
-      margin: 18px 0 8px;
-      font-size: 24px;
-    }
-
-    .hero .route {
-      font-size: 15px;
-      color: #dce9e2;
-      margin-bottom: 12px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.15);
-      color: #fff6d8;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
-
-    .container {
-      max-width: 460px;
-      margin: 18px auto 30px;
-      padding: 0 14px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-    }
-
-    h3 {
-      margin-top: 0;
-      font-size: 24px;
-      color: #103e30;
-    }
-
-    label {
-      display: block;
-      margin: 14px 0 8px;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #ccd8d2;
-      border-radius: 12px;
-      font-size: 16px;
-      background: #fff;
-    }
-
-    .inline-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .summary-box {
-      background: #f7faf8;
-      border: 1px solid #e4ece8;
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      margin: 10px 0;
-      font-size: 15px;
-    }
-
-    .summary-line.total {
-      font-weight: bold;
-      font-size: 17px;
-      border-top: 1px solid #dde7e1;
-      padding-top: 12px;
-      margin-top: 14px;
-    }
-
-    .receive-box {
-      background: linear-gradient(135deg, #f8f3df, #fff8e8);
-      border: 1px solid #ecdca4;
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 12px;
-    }
-
-    .receive-label {
-      font-size: 13px;
-      color: #6d6440;
-      margin-bottom: 6px;
-    }
-
-    .receive-value {
-      font-size: 28px;
-      font-weight: bold;
-      color: #146042;
-    }
-
-    .small {
-      font-size: 12px;
-      color: #6e7d76;
-    }
-
-    button {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 14px;
-      font-size: 17px;
-      font-weight: bold;
-      background: linear-gradient(135deg, #103e30, #176548);
-      color: white;
-      margin-top: 18px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      opacity: 0.96;
-    }
-
-    .success {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #e8f7ee;
-      color: #145c3f;
-      font-weight: 600;
-    }
-
-    .history-item {
-      background: #f7faf8;
-      border: 1px solid #e3ece7;
-      padding: 14px;
-      border-radius: 14px;
-      margin-top: 10px;
-    }
-
-    .top-tools {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lang-select {
-      width: auto;
-      min-width: 120px;
-      background: #ffffff;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: #6f7d77;
-      padding: 10px 20px 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoutaLink</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f3;color:#123d32;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#092e25,#17634c);color:white;padding:30px 22px 36px;border-radius:0 0 30px 30px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:64px;height:64px;background:#e8c775;border-radius:20px;display:grid;place-items:center}
+h1{margin:0;font-size:34px}
+.gold{color:#e8c775}
+p{line-height:1.5}
+small{color:#63766d}
+header small{color:#d5e6df}
+main{max-width:520px;margin:auto;padding:18px}
+.card{background:white;padding:22px;border-radius:22px;margin-bottom:18px;box-shadow:0 5px 20px #123d3209}
+h2{margin:0 0 20px;font-size:23px}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+input,select{width:100%;padding:15px;border:1px solid #cbd8d1;border-radius:12px;font-size:16px;background:white;color:#123d32}
+button{width:100%;border:0;border-radius:14px;padding:17px;background:#145c43;color:white;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer}
+.result{background:#f9f4e5;border:1px solid #e8d7a2;border-radius:16px;padding:20px;margin-top:18px}
+.amount{font-size:32px;font-weight:bold;margin:10px 0}
+.line{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #e5ebe7}
+.notice{background:#fff3cf;color:#6b541a;padding:12px;border-radius:12px;font-size:13px}
+.route{display:flex;justify-content:space-between;align-items:center;background:#ffffff15;padding:15px;border-radius:14px;margin-top:22px}
+.success{background:#e6f5ec;padding:15px;border-radius:12px;margin-top:15px}
+.entry{background:#f1f5f3;padding:15px;border-radius:12px;margin-top:10px;line-height:1.6}
+footer{text-align:center;padding:20px;color:#63766d;font-size:13px}
+</style>
 </head>
 <body>
-  <div class="hero">
-    <div class="brand">
-      <div class="logo">DP</div>
-      <div class="brand-text">
-        <h1>DuniaPay</h1>
-        <p>Send money. Connect families.</p>
-      </div>
-    </div>
 
-    <div class="top-tools">
-      <div>
-        <h2>Version 2 Demo</h2>
-        <div class="route">🇺🇸 United States → 🇬🇳 Guinea</div>
-      </div>
-      <select id="language" class="lang-select" onchange="changeLanguage()">
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-      </select>
-    </div>
+<header>
+<div class="brand">
+<div class="logo">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+<path d="M5 32L17 13L25 25L32 16L43 32" stroke="#123d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 39H38M32 34L38 39L32 44" stroke="#123d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<div>
+<h1>Fouta<span class="gold">Link</span></h1>
+<small data-t="tagline">Connecting families across borders.</small>
+</div>
+</div>
+<div class="route">
+<span>🇺🇸 USA</span>
+<span>→</span>
+<span>🇬🇳 Guinea</span>
+</div>
+<label for="language">Language / Langue</label>
+<select id="language">
+<option value="en">English</option>
+<option value="fr">Français</option>
+</select>
+</header>
 
-    <span class="badge">Demo mode only — no real payments</span>
-  </div>
+<main>
+<p class="notice" data-t="demo">DEMO MODE — No real money transfers.</p>
 
-  <div class="container">
-    <div class="card">
-      <h3 id="titleTransfer">Transfer details</h3>
+<section class="card">
+<h2 data-t="send">Send money</h2>
+<label for="usd" data-t="youSend">You send (USD)</label>
+<input id="usd" type="number" min="1" max="10000" step="0.01" value="100">
 
-      <label id="labelAmount" for="amount">You send (USD)</label>
-      <input id="amount" type="number" min="1" max="10000" step="0.01" value="100" oninput="calculate()" />
+<div class="result">
+<small data-t="receive">Recipient receives</small>
+<div class="amount" id="gnf">860,000 GNF</div>
+<small data-t="rate">Example rate: $1 = 8,600 GNF</small>
+</div>
 
-      <div class="receive-box">
-        <div class="receive-label" id="labelReceive">Recipient receives</div>
-        <div class="receive-value" id="receive">860,000 GNF</div>
-        <div class="small" id="rateText">Example rate: $1 = 8,600 GNF</div>
-      </div>
+<div class="line">
+<span data-t="fee">Transfer fee</span>
+<strong>$2.99</strong>
+</div>
+<div class="line">
+<strong data-t="total">Total to pay</strong>
+<strong id="total">$102.99</strong>
+</div>
+</section>
 
-      <div class="summary-box">
-        <div class="summary-line">
-          <span id="feeLabel">Transfer fee</span>
-          <span>$2.99</span>
-        </div>
-        <div class="summary-line total">
-          <span id="totalLabel">Total to pay</span>
-          <span id="total">$102.99</span>
-        </div>
-      </div>
-    </div>
+<section class="card">
+<h2 data-t="recipient">Recipient details</h2>
+<small data-t="fictional">Use fictional information only.</small>
 
-    <div class="card">
-      <h3 id="recipientTitle">Recipient details</h3>
-      <div class="small" id="fictionalNote">Use fictional information only.</div>
+<form id="transfer">
+<label for="name" data-t="name">Recipient name</label>
+<input id="name" placeholder="Demo Customer" required maxlength="80" autocomplete="off">
 
-      <label id="nameLabel" for="recipient">Recipient name</label>
-      <input id="recipient" placeholder="Test Customer" />
+<label for="phone" data-t="phone">Phone number (+224)</label>
+<input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{9}" placeholder="600000000" required autocomplete="off">
 
-      <label id="phoneLabel" for="phone">Phone number (+224)</label>
-      <input id="phone" type="tel" maxlength="9" placeholder="600000000" />
+<label for="method" data-t="method">Delivery method</label>
+<select id="method">
+<option>Orange Money</option>
+<option>MTN Mobile Money</option>
+<option data-t="bank">Bank transfer</option>
+</select>
 
-      <label id="methodLabel" for="method">Delivery method</label>
-      <select id="method">
-        <option>Orange Money</option>
-        <option>Bank transfer</option>
-        <option>Cash pickup</option>
-      </select>
+<button type="submit" data-t="simulate">Simulate transfer →</button>
+</form>
+<div id="message" role="status" hidden></div>
+</section>
 
-      <button onclick="simulateTransfer()" id="transferButton">Simulate transfer</button>
-      <div id="message"></div>
-    </div>
+<section class="card">
+<h2 data-t="history">Transaction history</h2>
+<div id="history">
+<small data-t="empty">No demo transactions yet.</small>
+</div>
+</section>
+</main>
 
-    <div class="card">
-      <h3 id="historyTitle">Transaction history</h3>
-      <div id="history">
-        <div class="small" id="historyEmpty">No demo transactions yet.</div>
-      </div>
-    </div>
-  </div>
+<footer>
+FoutaLink © 2026<br>
+Version 3.0 | Demo prototype
+</footer>
 
-  <footer>DuniaPay © 2026 | Version 2 demo prototype</footer>
+<script>
+const translations={
+en:{
+tagline:"Connecting families across borders.",
+demo:"DEMO MODE — No real money transfers.",
+send:"Send money",
+youSend:"You send (USD)",
+receive:"Recipient receives",
+rate:"Example rate: $1 = 8,600 GNF",
+fee:"Transfer fee",
+total:"Total to pay",
+recipient:"Recipient details",
+fictional:"Use fictional information only.",
+name:"Recipient name",
+phone:"Phone number (+224)",
+method:"Delivery method",
+bank:"Bank transfer",
+simulate:"Simulate transfer →",
+history:"Transaction history",
+empty:"No demo transactions yet.",
+success:"✓ Demo transfer successful. No real money was sent.",
+invalid:"Enter an amount between $1 and $10,000.",
+confirm:"Confirm demo transfer? No real money will be sent."
+},
+fr:{
+tagline:"Relier les familles au-delà des frontières.",
+demo:"MODE DÉMO — Aucun transfert réel.",
+send:"Envoyer de l'argent",
+youSend:"Vous envoyez (USD)",
+receive:"Le bénéficiaire reçoit",
+rate:"Taux indicatif : 1 $ = 8 600 GNF",
+fee:"Frais de transfert",
+total:"Total à payer",
+recipient:"Détails du bénéficiaire",
+fictional:"Utilisez uniquement des informations fictives.",
+name:"Nom du bénéficiaire",
+phone:"Numéro de téléphone (+224)",
+method:"Mode de réception",
+bank:"Virement bancaire",
+simulate:"Simuler le transfert →",
+history:"Historique des transactions",
+empty:"Aucune transaction de démonstration.",
+success:"✓ Simulation réussie. Aucun argent réel envoyé.",
+invalid:"Entrez un montant entre 1 $ et 10 000 $.",
+confirm:"Confirmer la simulation ? Aucun argent réel ne sera envoyé."
+}
+};
 
-  <script>
-    const translations = {
-      en: {
-        titleTransfer: "Transfer details",
-        labelAmount: "You send (USD)",
-        labelReceive: "Recipient receives",
-        rateText: "Example rate: $1 = 8,600 GNF",
-        feeLabel: "Transfer fee",
-        totalLabel: "Total to pay",
-        recipientTitle: "Recipient details",
-        fictionalNote: "Use fictional information only.",
-        nameLabel: "Recipient name",
-        phoneLabel: "Phone number (+224)",
-        methodLabel: "Delivery method",
-        transferButton: "Simulate transfer",
-        historyTitle: "Transaction history",
-        historyEmpty: "No demo transactions yet.",
-        success: "✓ Demo transfer successful. No real money was sent.",
-        confirm: "Simulate sending $AMOUNT? No real money will be sent.",
-        invalid: "Please enter a valid amount, name, and 9-digit phone number."
-      },
-      fr: {
-        titleTransfer: "Détails du transfert",
-        labelAmount: "Vous envoyez (USD)",
-        labelReceive: "Le bénéficiaire reçoit",
-        rateText: "Taux d’exemple : 1 $ = 8 600 GNF",
-        feeLabel: "Frais de transfert",
-        totalLabel: "Total à payer",
-        recipientTitle: "Détails du bénéficiaire",
-        fictionalNote: "Utilisez uniquement des informations fictives.",
-        nameLabel: "Nom du bénéficiaire",
-        phoneLabel: "Numéro de téléphone (+224)",
-        methodLabel: "Mode de réception",
-        transferButton: "Simuler le transfert",
-        historyTitle: "Historique des transactions",
-        historyEmpty: "Aucune transaction de démonstration pour le moment.",
-        success: "✓ Transfert de démonstration réussi. Aucun argent réel n’a été envoyé.",
-        confirm: "Simuler l’envoi de $AMOUNT ? Aucun argent réel ne sera envoyé.",
-        invalid: "Veuillez entrer un montant valide, un nom, et un numéro à 9 chiffres."
-      }
-    };
+const el=id=>document.getElementById(id);
+const rate=8600;
+const fee=2.99;
+let lang="en";
 
-    function calculate() {
-      const amount = Number(document.getElementById("amount").value);
-      const valid = Number.isFinite(amount) && amount >= 1 && amount <= 10000;
-      document.getElementById("receive").textContent = valid
-        ? Math.round(amount * 8600).toLocaleString() + " GNF"
-        : "—";
-      document.getElementById("total").textContent = valid
-        ? "$" + (amount + 2.99).toFixed(2)
-        : "—";
-    }
+function calculate(){
+const n=Number(el("usd").value);
+const valid=Number.isFinite(n)&&n>=1&&n<=10000;
+el("gnf").textContent=valid?
+Math.round(n*rate).toLocaleString()+" GNF":"—";
+el("total").textContent=valid?
+"$"+(n+fee).toFixed(2):"—";
+}
 
-    function simulateTransfer() {
-      const amount = Number(document.getElementById("amount").value);
-      const name = document.getElementById("recipient").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const method = document.getElementById("method").value;
-      const lang = document.getElementById("language").value;
-      const t = translations[lang];
+el("usd").addEventListener("input",calculate);
 
-      if (!Number.isFinite(amount) || amount < 1 || amount > 10000 || !name || !/^\d{9}$/.test(phone)) {
-        alert(t.invalid);
-        return;
-      }
+el("language").addEventListener("change",function(){
+lang=this.value;
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-t]").forEach(node=>{
+node.textContent=translations[lang][node.dataset.t];
+});
+el("message").hidden=true;
+});
 
-      if (!confirm(t.confirm.replace("$AMOUNT", amount.toFixed(2)))) {
-        return;
-      }
+el("transfer").addEventListener("submit",function(e){
+e.preventDefault();
+const n=Number(el("usd").value);
+if(!Number.isFinite(n)||n<1||n>10000){
+alert(translations[lang].invalid);
+return;
+}
+if(!el("name").value.trim())return;
+if(!confirm(translations[lang].confirm))return;
 
-      document.getElementById("message").innerHTML =
-        '<div class="success">' + t.success + "</div>";
+const entry=document.createElement("div");
+entry.className="entry";
+entry.textContent="DEMO • $"+n.toFixed(2)+" → "+
+Math.round(n*rate).toLocaleString()+" GNF | "+
+el("method").value+" | "+
+new Date().toLocaleString();
 
-      const history = document.getElementById("history");
-      const empty = document.getElementById("historyEmpty");
-      if (empty) empty.remove();
+const empty=el("history").querySelector("small");
+if(empty)empty.remove();
+el("history").prepend(entry);
 
-      const item = document.createElement("div");
-      item.className = "history-item";
-      item.innerHTML =
-        "<strong>" + name + "</strong><br>" +
-        "$" + amount.toFixed(2) + " → " + Math.round(amount * 8600).toLocaleString() + " GNF<br>" +
-        method + " | +224 " + phone;
-      history.prepend(item);
-    }
+el("message").className="success";
+el("message").textContent=translations[lang].success;
+el("message").hidden=false;
+this.reset();
+});
 
-    function changeLanguage() {
-      const lang = document.getElementById("language").value;
-      const t = translations[lang];
-
-      document.getElementById("titleTransfer").textContent = t.titleTransfer;
-      document.getElementById("labelAmount").textContent = t.labelAmount;
-      document.getElementById("labelReceive").textContent = t.labelReceive;
-      document.getElementById("rateText").textContent = t.rateText;
-      document.getElementById("feeLabel").textContent = t.feeLabel;
-      document.getElementById("totalLabel").textContent = t.totalLabel;
-      document.getElementById("recipientTitle").textContent = t.recipientTitle;
-      document.getElementById("fictionalNote").textContent = t.fictionalNote;
-      document.getElementById("nameLabel").textContent = t.nameLabel;
-      document.getElementById("phoneLabel").textContent = t.phoneLabel;
-      document.getElementById("methodLabel").textContent = t.methodLabel;
-      document.getElementById("transferButton").textContent = t.transferButton;
-      document.getElementById("historyTitle").textContent = t.historyTitle;
-
-      const empty = document.getElementById("historyEmpty");
-      if (empty) empty.textContent = t.historyEmpty;
-    }
-
-    calculate();
-  </script>
+calculate();
+</script>
 </body>
 </html>
