@@ -1,34 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FoutaLink</title>
+<meta name="theme-color" content="#103e30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FoutaLink V4</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f3;color:#123d32;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#092e25,#17634c);color:white;padding:30px 22px 36px;border-radius:0 0 30px 30px}
-.brand{display:flex;align-items:center;gap:14px}
-.logo{width:64px;height:64px;background:#e8c775;border-radius:20px;display:grid;place-items:center}
-h1{margin:0;font-size:34px}
+header{background:linear-gradient(135deg,#092e25,#17634c);color:white;padding:24px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:58px;height:58px;background:#e8c775;border-radius:18px;display:grid;place-items:center;flex-shrink:0}
+h1{margin:0;font-size:30px}
+h2{font-size:23px}
+h3{margin-top:0}
 .gold{color:#e8c775}
-p{line-height:1.5}
-small{color:#63766d}
+small{color:#60756b}
 header small{color:#d5e6df}
-main{max-width:520px;margin:auto;padding:18px}
-.card{background:white;padding:22px;border-radius:22px;margin-bottom:18px;box-shadow:0 5px 20px #123d3209}
-h2{margin:0 0 20px;font-size:23px}
-label{display:block;font-weight:bold;margin:18px 0 8px}
-input,select{width:100%;padding:15px;border:1px solid #cbd8d1;border-radius:12px;font-size:16px;background:white;color:#123d32}
-button{width:100%;border:0;border-radius:14px;padding:17px;background:#145c43;color:white;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer}
-.result{background:#f9f4e5;border:1px solid #e8d7a2;border-radius:16px;padding:20px;margin-top:18px}
-.amount{font-size:32px;font-weight:bold;margin:10px 0}
-.line{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #e5ebe7}
-.notice{background:#fff3cf;color:#6b541a;padding:12px;border-radius:12px;font-size:13px}
-.route{display:flex;justify-content:space-between;align-items:center;background:#ffffff15;padding:15px;border-radius:14px;margin-top:22px}
-.success{background:#e6f5ec;padding:15px;border-radius:12px;margin-top:15px}
-.entry{background:#f1f5f3;padding:15px;border-radius:12px;margin-top:10px;line-height:1.6}
-footer{text-align:center;padding:20px;color:#63766d;font-size:13px}
+main{max-width:540px;margin:auto;padding:16px 16px 110px}
+.card{background:white;padding:22px;border-radius:20px;margin-bottom:16px;box-shadow:0 4px 18px #123d320a}
+.notice{background:#fff2ce;color:#72551c;padding:13px;border-radius:12px;font-size:13px;line-height:1.5}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+input,select{width:100%;padding:14px;border:1px solid #ccd8d1;border-radius:12px;font-size:16px;color:#123d32;background:white}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#145c43;color:white;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
+button.secondary{background:#edf3ef;color:#123d32}
+button.danger{background:#f9e9e7;color:#993a30}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:white;color:#145c43;margin:0;padding:24px 8px;border:1px solid #dce7e0}
+.tile span{display:block;font-size:28px;margin-bottom:10px}
+.balance{background:linear-gradient(135deg,#103e30,#247255);color:white;border-radius:20px;padding:22px;margin-bottom:16px}
+.big{font-size:32px;font-weight:bold;margin:10px 0}
+.result{background:#faf4e3;padding:18px;border-radius:14px;border:1px solid #e7d59c;margin:14px 0}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e1e9e4;overflow-wrap:anywhere}
+.entry{background:#f1f5f3;padding:16px;border-radius:13px;margin:12px 0;overflow-wrap:anywhere;line-height:1.6}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;box-shadow:0 -3px 18px #00000012;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{margin:0;background:white;color:#145c43;font-size:12px;border-radius:8px;padding:10px 2px}
+nav span{display:block;font-size:22px;margin-bottom:5px}
+nav button.active{background:#e5f2e9}
+footer{text-align:center;font-size:12px;color:#60756b;padding:15px}
+[hidden]{display:none!important}
+@media print{
+body *{visibility:hidden}
+#receipt,#receipt *{visibility:visible}
+#receipt{position:absolute;left:0;top:0;width:100%}
+#receipt button{display:none}
+}
 </style>
 </head>
 <body>
@@ -36,39 +54,87 @@ footer{text-align:center;padding:20px;color:#63766d;font-size:13px}
 <header>
 <div class="brand">
 <div class="logo">
-<svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-<path d="M5 32L17 13L25 25L32 16L43 32" stroke="#123d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M9 39H38M32 34L38 39L32 44" stroke="#123d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+<path d="M5 32L17 13L25 25L32 16L43 32M9 39H38M32 34L38 39L32 44" stroke="#123d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </div>
 <div>
 <h1>Fouta<span class="gold">Link</span></h1>
-<small data-t="tagline">Connecting families across borders.</small>
+<small data-t="tag">Connecting families across borders.</small>
 </div>
 </div>
-<div class="route">
-<span>🇺🇸 USA</span>
-<span>→</span>
-<span>🇬🇳 Guinea</span>
-</div>
-<label for="language">Language / Langue</label>
-<select id="language">
+<p>🇺🇸 USA → 🇬🇳 Guinea</p>
+<select id="language" aria-label="Language">
 <option value="en">English</option>
 <option value="fr">Français</option>
 </select>
 </header>
 
 <main>
-<p class="notice" data-t="demo">DEMO MODE — No real money transfers.</p>
 
-<section class="card">
+<p class="notice" data-t="demo">DEMO ONLY — No real accounts or payments. Use fictional information only.</p>
+
+<section id="welcome" class="card">
+<h2 data-t="welcome">Welcome to FoutaLink</h2>
+<p data-t="intro">Create a fictional demo profile to explore the application.</p>
+
+<label for="username" data-t="username">Demo profile name</label>
+<input id="username" value="Demo Customer" maxlength="40" autocomplete="off">
+
+<button id="register" data-t="register">Create demo profile</button>
+<button id="login" class="secondary" data-t="login">Open saved demo profile</button>
+
+<p id="loginMessage" role="status"></p>
+<small data-t="noauth">No password required. This is not secure authentication.</small>
+</section>
+
+<section id="home" hidden>
+<h2 id="greeting"></h2>
+
+<div class="balance">
+<div data-t="totalSent">Total simulated transfers</div>
+<div id="totalSent" class="big">$0.00</div>
+<div id="count">0</div>
+</div>
+
+<div class="grid">
+<button class="tile" data-page="send">
+<span>↗</span>
+<b data-t="send">Send money</b>
+</button>
+
+<button class="tile" data-page="track">
+<span>⌕</span>
+<b data-t="track">Track transfer</b>
+</button>
+
+<button class="tile" data-page="activity">
+<span>◷</span>
+<b data-t="history">Transactions</b>
+</button>
+
+<button class="tile" data-page="activity">
+<span>▤</span>
+<b data-t="receipts">Receipts</b>
+</button>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3 data-t="recent">Recent activity</h3>
+<div id="recent"></div>
+</div>
+</section>
+
+<section id="send" class="card" hidden>
 <h2 data-t="send">Send money</h2>
-<label for="usd" data-t="youSend">You send (USD)</label>
-<input id="usd" type="number" min="1" max="10000" step="0.01" value="100">
+
+<form id="transferForm">
+<label for="usd" data-t="amount">You send (USD)</label>
+<input id="usd" type="number" min="1" max="10000" step="0.01" value="100" required>
 
 <div class="result">
 <small data-t="receive">Recipient receives</small>
-<div class="amount" id="gnf">860,000 GNF</div>
+<div class="big" id="gnf">860,000 GNF</div>
 <small data-t="rate">Example rate: $1 = 8,600 GNF</small>
 </div>
 
@@ -76,149 +142,449 @@ footer{text-align:center;padding:20px;color:#63766d;font-size:13px}
 <span data-t="fee">Transfer fee</span>
 <strong>$2.99</strong>
 </div>
+
 <div class="line">
 <strong data-t="total">Total to pay</strong>
 <strong id="total">$102.99</strong>
 </div>
-</section>
 
-<section class="card">
-<h2 data-t="recipient">Recipient details</h2>
-<small data-t="fictional">Use fictional information only.</small>
+<label for="recipient" data-t="recipient">Fictional recipient</label>
+<input id="recipient" value="Demo Recipient" maxlength="60" required autocomplete="off">
 
-<form id="transfer">
-<label for="name" data-t="name">Recipient name</label>
-<input id="name" placeholder="Demo Customer" required maxlength="80" autocomplete="off">
-
-<label for="phone" data-t="phone">Phone number (+224)</label>
-<input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{9}" placeholder="600000000" required autocomplete="off">
+<label for="phone" data-t="phone">Fictional phone (+224)</label>
+<input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" value="000000000" required autocomplete="off">
 
 <label for="method" data-t="method">Delivery method</label>
 <select id="method">
-<option>Orange Money</option>
-<option>MTN Mobile Money</option>
-<option data-t="bank">Bank transfer</option>
+<option value="Orange Money">Orange Money</option>
+<option value="MTN Mobile Money">MTN Mobile Money</option>
+<option value="Bank transfer" data-t="bank">Bank transfer</option>
 </select>
 
-<button type="submit" data-t="simulate">Simulate transfer →</button>
+<button type="submit" data-t="simulate">Simulate transfer</button>
 </form>
-<div id="message" role="status" hidden></div>
 </section>
 
-<section class="card">
-<h2 data-t="history">Transaction history</h2>
-<div id="history">
-<small data-t="empty">No demo transactions yet.</small>
-</div>
+<section id="activity" class="card" hidden>
+<h2 data-t="history">Transactions</h2>
+<div id="history"></div>
 </section>
+
+<section id="track" class="card" hidden>
+<h2 data-t="track">Track transfer</h2>
+<label for="reference" data-t="reference">Transfer reference</label>
+<input id="reference" placeholder="FL-DEMO-..." autocomplete="off">
+<button id="find" data-t="search">Search transfer</button>
+<div id="tracking" role="status"></div>
+</section>
+
+<section id="receipt" class="card" hidden>
+<h2>FoutaLink</h2>
+<h3 data-t="receipt">Demo transfer receipt</h3>
+
+<p class="notice" data-t="notpaid">SIMULATION ONLY — Not proof of payment.</p>
+
+<div id="receiptBody"></div>
+
+<button id="print" data-t="print">Print / Save receipt</button>
+<button class="secondary" data-page="activity" data-t="back">Back to transactions</button>
+</section>
+
+<section id="account" class="card" hidden>
+<h2 data-t="account">My account</h2>
+<p id="profile"></p>
+<p data-t="local">Demo information is stored only in this browser.</p>
+
+<button id="logout" data-t="logout">Log out</button>
+<button id="erase" class="danger" data-t="erase">Delete all demo data</button>
+</section>
+
+<footer>FoutaLink © 2026 | Version 4.0 Demo</footer>
 </main>
 
-<footer>
-FoutaLink © 2026<br>
-Version 3.0 | Demo prototype
-</footer>
+<nav id="navigation" hidden>
+<button data-page="home">
+<span>⌂</span>
+<b data-t="home">Home</b>
+</button>
+<button data-page="send">
+<span>↗</span>
+<b data-t="send">Send money</b>
+</button>
+<button data-page="activity">
+<span>◷</span>
+<b data-t="history">Transactions</b>
+</button>
+<button data-page="account">
+<span>◎</span>
+<b data-t="account">My account</b>
+</button>
+</nav>
 
 <script>
-const translations={
+const words={
 en:{
-tagline:"Connecting families across borders.",
-demo:"DEMO MODE — No real money transfers.",
+tag:"Connecting families across borders.",
+demo:"DEMO ONLY — No real accounts or payments. Use fictional information only.",
+welcome:"Welcome to FoutaLink",
+intro:"Create a fictional demo profile to explore the application.",
+username:"Demo profile name",
+register:"Create demo profile",
+login:"Open saved demo profile",
+noauth:"No password required. This is not secure authentication.",
+totalSent:"Total simulated transfers",
 send:"Send money",
-youSend:"You send (USD)",
+track:"Track transfer",
+history:"Transactions",
+receipts:"Receipts",
+recent:"Recent activity",
+amount:"You send (USD)",
 receive:"Recipient receives",
 rate:"Example rate: $1 = 8,600 GNF",
 fee:"Transfer fee",
 total:"Total to pay",
-recipient:"Recipient details",
-fictional:"Use fictional information only.",
-name:"Recipient name",
-phone:"Phone number (+224)",
+recipient:"Fictional recipient",
+phone:"Fictional phone (+224)",
 method:"Delivery method",
 bank:"Bank transfer",
-simulate:"Simulate transfer →",
-history:"Transaction history",
+simulate:"Simulate transfer",
+reference:"Transfer reference",
+search:"Search transfer",
+receipt:"Demo transfer receipt",
+notpaid:"SIMULATION ONLY — Not proof of payment.",
+print:"Print / Save receipt",
+back:"Back to transactions",
+account:"My account",
+local:"Demo information is stored only in this browser.",
+logout:"Log out",
+erase:"Delete all demo data",
+home:"Home",
 empty:"No demo transactions yet.",
-success:"✓ Demo transfer successful. No real money was sent.",
-invalid:"Enter an amount between $1 and $10,000.",
-confirm:"Confirm demo transfer? No real money will be sent."
+hello:"Welcome",
+status:"Simulated — completed",
+view:"View demo receipt",
+missing:"Reference not found on this device.",
+confirm:"Confirm simulation? No real money will be sent.",
+noProfile:"Create a demo profile first.",
+invalid:"Enter a valid amount and fictional recipient.",
+deleted:"Delete all locally saved demo data?",
+date:"Date",
+storageError:"Browser storage unavailable. Data may not survive a refresh.",
+transactions:"demo transactions"
 },
 fr:{
-tagline:"Relier les familles au-delà des frontières.",
-demo:"MODE DÉMO — Aucun transfert réel.",
+tag:"Relier les familles au-delà des frontières.",
+demo:"MODE DÉMO — Aucun compte ni paiement réel. Informations fictives uniquement.",
+welcome:"Bienvenue sur FoutaLink",
+intro:"Créez un profil fictif pour découvrir l'application.",
+username:"Nom du profil fictif",
+register:"Créer un profil démo",
+login:"Ouvrir le profil démo",
+noauth:"Aucun mot de passe requis. Ceci n'est pas une authentification sécurisée.",
+totalSent:"Total des transferts simulés",
 send:"Envoyer de l'argent",
-youSend:"Vous envoyez (USD)",
+track:"Suivre un transfert",
+history:"Transactions",
+receipts:"Reçus",
+recent:"Activité récente",
+amount:"Vous envoyez (USD)",
 receive:"Le bénéficiaire reçoit",
 rate:"Taux indicatif : 1 $ = 8 600 GNF",
 fee:"Frais de transfert",
 total:"Total à payer",
-recipient:"Détails du bénéficiaire",
-fictional:"Utilisez uniquement des informations fictives.",
-name:"Nom du bénéficiaire",
-phone:"Numéro de téléphone (+224)",
+recipient:"Bénéficiaire fictif",
+phone:"Numéro fictif (+224)",
 method:"Mode de réception",
 bank:"Virement bancaire",
-simulate:"Simuler le transfert →",
-history:"Historique des transactions",
+simulate:"Simuler le transfert",
+reference:"Référence du transfert",
+search:"Rechercher",
+receipt:"Reçu de démonstration",
+notpaid:"SIMULATION UNIQUEMENT — Aucune preuve de paiement.",
+print:"Imprimer / Enregistrer le reçu",
+back:"Retour aux transactions",
+account:"Mon compte",
+local:"Les données démo restent dans ce navigateur.",
+logout:"Déconnexion",
+erase:"Supprimer les données démo",
+home:"Accueil",
 empty:"Aucune transaction de démonstration.",
-success:"✓ Simulation réussie. Aucun argent réel envoyé.",
-invalid:"Entrez un montant entre 1 $ et 10 000 $.",
-confirm:"Confirmer la simulation ? Aucun argent réel ne sera envoyé."
+hello:"Bienvenue",
+status:"Simulation terminée",
+view:"Voir le reçu démo",
+missing:"Référence introuvable sur cet appareil.",
+confirm:"Confirmer la simulation ? Aucun argent réel ne sera envoyé.",
+noProfile:"Créez d'abord un profil démo.",
+invalid:"Entrez un montant et un bénéficiaire fictif valides.",
+deleted:"Supprimer toutes les données démo locales ?",
+date:"Date",
+storageError:"Stockage indisponible. Les données peuvent disparaître après actualisation.",
+transactions:"transactions de démonstration"
 }
 };
 
 const el=id=>document.getElementById(id);
-const rate=8600;
-const fee=2.99;
-let lang="en";
+const key="foutalink-v4-demo";
+
+let data={profile:"",transactions:[],lang:"en"};
+let signedIn=false;
+let current="welcome";
+let selected=null;
+
+try{
+const saved=JSON.parse(localStorage.getItem(key)||"null");
+if(saved&&Array.isArray(saved.transactions)&&typeof saved.profile==="string"){
+data=saved;
+}
+}catch(e){}
+
+let lang=data.lang==="fr"?"fr":"en";
+
+const t=k=>words[lang][k]||k;
+const money=n=>"$"+Number(n).toFixed(2);
+const gnf=n=>Number(n).toLocaleString(lang==="fr"?"fr-FR":"en-US")+" GNF";
+
+function save(){
+try{
+localStorage.setItem(key,JSON.stringify(data));
+}catch(e){
+alert(t("storageError"));
+}
+}
+
+function translate(){
+document.documentElement.lang=lang;
+el("language").value=lang;
+document.querySelectorAll("[data-t]").forEach(node=>{
+node.textContent=t(node.dataset.t);
+});
+}
+
+function show(page){
+if(!signedIn)page="welcome";
+current=page;
+
+["welcome","home","send","activity","track","receipt","account"].forEach(id=>{
+el(id).hidden=id!==page;
+});
+
+el("navigation").hidden=!signedIn;
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===page);
+});
+
+render();
+window.scrollTo(0,0);
+}
+
+function render(){
+el("greeting").textContent=t("hello")+", "+data.profile;
+el("profile").textContent=data.profile;
+
+el("totalSent").textContent=money(
+data.transactions.reduce((sum,x)=>sum+x.amount,0)
+);
+
+el("count").textContent=data.transactions.length+" "+t("transactions");
+
+drawList(el("history"),data.transactions);
+drawList(el("recent"),data.transactions.slice(0,2));
+calculate();
+}
+
+function drawList(container,list){
+container.replaceChildren();
+
+if(!list.length){
+container.textContent=t("empty");
+return;
+}
+
+list.forEach(x=>{
+const card=document.createElement("div");
+card.className="entry";
+
+const details=document.createElement("div");
+details.textContent=x.ref+" | "+money(x.amount)+" → "+gnf(x.receive)+" | "+t("status");
+card.append(details);
+
+const b=document.createElement("button");
+b.className="secondary";
+b.textContent=t("view");
+b.onclick=()=>openReceipt(x);
+card.append(b);
+
+container.append(card);
+});
+}
 
 function calculate(){
 const n=Number(el("usd").value);
-const valid=Number.isFinite(n)&&n>=1&&n<=10000;
-el("gnf").textContent=valid?
-Math.round(n*rate).toLocaleString()+" GNF":"—";
-el("total").textContent=valid?
-"$"+(n+fee).toFixed(2):"—";
+const valid=Number.isFinite(n)&&n>=1&&n<=10000&&el("usd").checkValidity();
+
+el("gnf").textContent=valid?gnf(Math.round(n*8600)):"—";
+el("total").textContent=valid?money(n+2.99):"—";
 }
 
-el("usd").addEventListener("input",calculate);
+function openReceipt(x){
+selected=x;
+show("receipt");
+drawReceipt();
+}
 
-el("language").addEventListener("change",function(){
-lang=this.value;
-document.documentElement.lang=lang;
-document.querySelectorAll("[data-t]").forEach(node=>{
-node.textContent=translations[lang][node.dataset.t];
-});
-el("message").hidden=true;
-});
+function drawReceipt(){
+if(!selected)return;
+const x=selected;
 
-el("transfer").addEventListener("submit",function(e){
-e.preventDefault();
-const n=Number(el("usd").value);
-if(!Number.isFinite(n)||n<1||n>10000){
-alert(translations[lang].invalid);
+const rows=[
+[t("reference"),x.ref],
+[t("date"),new Date(x.date).toLocaleString(lang)],
+[t("amount"),money(x.amount)],
+[t("receive"),gnf(x.receive)],
+[t("fee"),"$2.99"],
+[t("total"),money(x.amount+2.99)],
+[t("method"),x.method==="Bank transfer"?t("bank"):x.method],
+[t("status"),"DEMO"]
+];
+
+el("receiptBody").replaceChildren();
+
+rows.forEach(pair=>{
+const row=document.createElement("div");
+row.className="line";
+
+const label=document.createElement("span");
+const value=document.createElement("strong");
+
+label.textContent=pair[0];
+value.textContent=pair[1];
+
+row.append(label,value);
+el("receiptBody").append(row);
+});
+}
+
+el("register").onclick=()=>{
+const name=el("username").value.trim();
+if(!name)return;
+
+if(data.profile){
+el("loginMessage").textContent=data.profile+" — "+t("login");
 return;
 }
-if(!el("name").value.trim())return;
-if(!confirm(translations[lang].confirm))return;
 
-const entry=document.createElement("div");
-entry.className="entry";
-entry.textContent="DEMO • $"+n.toFixed(2)+" → "+
-Math.round(n*rate).toLocaleString()+" GNF | "+
-el("method").value+" | "+
-new Date().toLocaleString();
+data.profile=name;
+save();
+signedIn=true;
+show("home");
+};
 
-const empty=el("history").querySelector("small");
-if(empty)empty.remove();
-el("history").prepend(entry);
+el("login").onclick=()=>{
+if(!data.profile){
+el("loginMessage").textContent=t("noProfile");
+return;
+}
 
-el("message").className="success";
-el("message").textContent=translations[lang].success;
-el("message").hidden=false;
-this.reset();
+signedIn=true;
+show("home");
+};
+
+el("logout").onclick=()=>{
+signedIn=false;
+selected=null;
+el("tracking").replaceChildren();
+el("reference").value="";
+el("loginMessage").textContent="";
+el("transferForm").reset();
+show("welcome");
+};
+
+el("erase").onclick=()=>{
+if(!confirm(t("deleted")))return;
+
+try{
+localStorage.removeItem(key);
+}catch(e){
+alert(t("storageError"));
+return;
+}
+
+data={profile:"",transactions:[],lang:lang};
+signedIn=false;
+selected=null;
+
+el("receiptBody").replaceChildren();
+el("tracking").replaceChildren();
+el("transferForm").reset();
+el("reference").value="";
+el("loginMessage").textContent="";
+el("username").value="Demo Customer";
+
+show("welcome");
+};
+
+el("language").onchange=()=>{
+lang=el("language").value;
+data.lang=lang;
+save();
+translate();
+render();
+el("tracking").replaceChildren();
+el("loginMessage").textContent="";
+if(current==="receipt")drawReceipt();
+};
+
+el("usd").oninput=calculate;
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+b.onclick=()=>show(b.dataset.page);
 });
 
-calculate();
+el("transferForm").onsubmit=e=>{
+e.preventDefault();
+
+if(!signedIn)return;
+
+const n=Number(el("usd").value);
+
+if(!Number.isFinite(n)||n<1||n>10000||!el("usd").checkValidity()||!el("recipient").value.trim()){
+alert(t("invalid"));
+return;
+}
+
+if(!confirm(t("confirm")))return;
+
+const x={
+ref:"FL-DEMO-"+crypto.randomUUID().toUpperCase(),
+amount:n,
+receive:Math.round(n*8600),
+method:el("method").value,
+date:new Date().toISOString()
+};
+
+data.transactions.unshift(x);
+save();
+el("transferForm").reset();
+openReceipt(x);
+};
+
+el("find").onclick=()=>{
+const ref=el("reference").value.trim().toUpperCase();
+const found=data.transactions.find(x=>x.ref===ref);
+
+if(found){
+openReceipt(found);
+}else{
+el("tracking").textContent=t("missing");
+}
+};
+
+el("print").onclick=()=>window.print();
+
+translate();
+show("welcome");
 </script>
+
 </body>
 </html>
