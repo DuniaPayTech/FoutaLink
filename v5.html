@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103e30">
+<title>FoutaLink V5</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f1f5f3;
+color:#123d32;
+}
+header{
+background:linear-gradient(135deg,#092e25,#285b48);
+color:white;
+padding:30px 22px;
+border-radius:0 0 28px 28px;
+}
+h1{font-size:34px;margin:0}
+.gold{color:#e8c775}
+main{max-width:540px;margin:auto;padding:18px}
+.card{
+background:white;
+padding:24px;
+border-radius:22px;
+margin-bottom:18px;
+box-shadow:0 5px 20px #00000008;
+}
+.notice{
+background:#fff2ce;
+color:#72551c;
+padding:16px;
+border-radius:14px;
+margin-bottom:18px;
+}
+label{
+display:block;
+font-weight:bold;
+margin:18px 0 8px;
+}
+input{
+width:100%;
+padding:15px;
+font-size:16px;
+border:1px solid #cad8d0;
+border-radius:12px;
+}
+button{
+width:100%;
+padding:16px;
+border:0;
+border-radius:12px;
+background:#285b48;
+color:white;
+font-size:16px;
+font-weight:bold;
+margin-top:14px;
+}
+button.secondary{
+background:#e5efe9;
+color:#123d32;
+}
+button:disabled{opacity:.5}
+footer{
+text-align:center;
+padding:25px;
+color:#60756b;
+font-size:13px;
+}
+#message{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Fouta<span class="gold">Link</span></h1>
+<p>Connecting families across borders.</p>
+<p>🇺🇸 USA → 🇬🇳 Guinea</p>
+<small>Version 5.0 — Online Demo</small>
+</header>
+
+<main>
+
+<div class="notice">
+DEMO ONLY — No real money transfers.
+Use test accounts and fictional recipient information.
+</div>
+
+<div class="card" id="authPanel">
+<h2>Welcome to FoutaLink</h2>
+
+<form id="authForm">
+
+<label for="email">Email address</label>
+<input id="email" type="email"
+placeholder="Email address"
+autocomplete="email" required>
+
+<label for="password">Password</label>
+<input id="password" type="password"
+placeholder="At least 12 characters"
+autocomplete="current-password"
+required minlength="12">
+
+<button id="login" type="submit">
+Log in
+</button>
+
+<button id="register" type="submit"
+class="secondary">
+Create account
+</button>
+
+</form>
+</div>
+
+<div class="card" id="dashboard" hidden>
+<h2>Customer dashboard</h2>
+<p>Welcome to FoutaLink.</p>
+<p id="customer"></p>
+
+<button id="checkDatabase">
+Check online transactions
+</button>
+
+<p id="databaseResult"></p>
+
+<button id="logout" class="secondary">
+Log out
+</button>
+</div>
+
+<div class="card">
+<p id="message" role="status">
+Connecting to Supabase...
+</p>
+</div>
+
+</main>
+
+<footer>
+FoutaLink Technologies © 2026
+<br>Version 5.0 — Testing only
+</footer>
+
+<script>
+const SUPABASE_URL =
+"https://sujmzdspyxwvsybdrnpx.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_DtfTxDEmxARdlp9jeaI5uA_heWbx9qZ";
+
+const SITE_URL =
+"https://duniapaytech.github.io/FoutaLink/v5.html";
+
+const $ = id => document.getElementById(id);
+const say = message => {
+  $("message").textContent = message;
+};
+
+if (!window.supabase) {
+  say("Unable to load Supabase. Check your internet connection.");
+} else {
+
+const client = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+function displaySession(session) {
+  const signedIn = Boolean(session);
+  $("authPanel").hidden = signedIn;
+  $("dashboard").hidden = !signedIn;
+  $("customer").textContent =
+    signedIn ? session.user.email : "";
+  if (!signedIn) {
+    $("databaseResult").textContent = "";
+  }
+}
+
+async function authenticate(register) {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  $("login").disabled = true;
+  $("register").disabled = true;
+
+  try {
+    say("Connecting...");
+
+    if (register) {
+      const {data,error} =
+        await client.auth.signUp({
+          email,
+          password,
+          options:{
+            emailRedirectTo:SITE_URL
+          }
+        });
+
+      if(error) throw error;
+
+      if(data.session){
+        displaySession(data.session);
+        say("Signed in successfully.");
+      }else{
+        say("Check your email for a confirmation link if registration is available.");
+      }
+
+    } else {
+
+      const {data,error} =
+        await client.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if(error) throw error;
+
+      displaySession(data.session);
+      say("Login successful.");
+    }
+
+    $("password").value = "";
+
+  } catch(error) {
+    say(error.message || "Connection failed.");
+  } finally {
+    $("login").disabled = false;
+    $("register").disabled = false;
+  }
+}
+
+$("authForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  authenticate(e.submitter === $("register"));
+});
+
+$("logout").onclick = async () => {
+  const {error} = await client.auth.signOut();
+  if(error){
+    say(error.message);
+    return;
+  }
+  displaySession(null);
+  say("You have logged out.");
+};
+
+$("checkDatabase").onclick = async () => {
+  $("databaseResult").textContent = "Checking...";
+
+  try {
+    const {data:userData,error:userError} =
+      await client.auth.getUser();
+
+    if(userError) throw userError;
+    if(!userData.user) throw Error("Please log in.");
+
+    const {count,error} =
+      await client.from("transfers")
+      .select("*",{count:"exact",head:true})
+      .eq("user_id",userData.user.id);
+
+    if(error) throw error;
+
+    $("databaseResult").textContent =
+      "Database connected. Your demo transfers: " + count;
+
+  } catch(error) {
+    $("databaseResult").textContent =
+      error.message || "Database check failed.";
+  }
+};
+
+client.auth.onAuthStateChange((event,session)=>{
+  displaySession(session);
+});
+
+client.auth.getSession().then(({data,error})=>{
+  if(error){
+    say(error.message);
+    return;
+  }
+  displaySession(data.session);
+  say(data.session ?
+    "You are logged in." :
+    "Ready. Create an account or log in.");
+}).catch(error=>say(error.message));
+
+}
+</script>
+
+</body>
+</html>
