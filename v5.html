@@ -295,7 +295,72 @@ client.auth.getSession().then(({data,error})=>{
     "You are logged in." :
     "Ready. Create an account or log in.");
 }).catch(error=>say(error.message));
+const transferCard = document.createElement("section");
+transferCard.className = "card";
+transferCard.hidden = true;
 
+transferCard.innerHTML = `
+<h2>Send money</h2>
+<p>Test transfer — USA to Guinea</p>
+<form id="transferForm">
+<label>Amount (USD)</label>
+<input name="amount" type="number"
+min="1" step="0.01" required>
+<label>Recipient name</label>
+<input name="recipient" required>
+<label>Recipient phone</label>
+<input name="phone" type="tel" required>
+<label>Delivery method</label>
+<select name="method">
+<option>Orange Money</option>
+<option>Cash Pickup</option>
+</select>
+<button type="submit">
+Create test transfer
+</button>
+</form>
+<p id="transferResult"></p>
+`;
+
+document.querySelector("main")
+.appendChild(transferCard);
+
+client.auth.onAuthStateChange((event, session) => {
+transferCard.hidden = !session;
+});
+
+document.getElementById("transferForm")
+.addEventListener("submit", async (e) => {
+e.preventDefault();
+const form = e.currentTarget;
+const button = form.querySelector("button");
+const result = document.getElementById("transferResult");
+const values = new FormData(form);
+
+button.disabled = true;
+result.textContent = "Processing...";
+
+try {
+const { error } = await client
+.from("transfers")
+.insert({
+amount_usd: Number(values.get("amount")),
+recipient_name: values.get("recipient"),
+recipient_phone: values.get("phone"),
+delivery_method: values.get("method")
+});
+
+if (error) throw error;
+
+result.textContent =
+"Test transfer request saved.";
+form.reset();
+} catch (error) {
+result.textContent = error.message;
+} finally {
+button.disabled = false;
+}
+});
 }
 </script>
 
